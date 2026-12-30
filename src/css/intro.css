@@ -1,0 +1,298 @@
+/* ========================================
+   01. INTRODUCTION — SKY
+======================================== */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(
+        160deg,
+        var(--color-primary) 0%,
+        var(--color-sky) 35%,
+        var(--color-lavender) 75%,
+        var(--color-light) 100%
+    );
+}
+
+
+/* ========================================
+   02. CLOUDS
+======================================== */
+
+.cloud {
+    position: absolute;
+
+    width: 650px;
+    height: 240px;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 65%,
+            #ffffff 0%,
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 45% 45%,
+            #ffffff 0%,
+            transparent 62%
+        ),
+        radial-gradient(
+            ellipse at 70% 60%,
+            var(--color-light) 0%,
+            transparent 65%
+        );
+
+    pointer-events: none;
+
+    animation: cloud-drift ease-in-out infinite alternate;
+}
+
+
+/* Background clouds */
+
+.cloud-back {
+    z-index: 1;
+    opacity: 0.4;
+    filter: blur(35px);
+    animation-duration: 35s;
+}
+
+.cloud-1 {
+    top: 5%;
+    left: -10%;
+    width: 750px;
+}
+
+.cloud-2 {
+    top: 15%;
+    right: -15%;
+    width: 900px;
+    animation-delay: -12s;
+}
+
+
+/* Middle clouds */
+
+.cloud-middle {
+    z-index: 2;
+    opacity: 0.65;
+    filter: blur(22px);
+    animation-duration: 25s;
+}
+
+.cloud-3 {
+    top: 42%;
+    left: 10%;
+    width: 850px;
+}
+
+
+/* Foreground clouds */
+
+.cloud-front {
+    z-index: 4;
+    opacity: 0.9;
+    filter: blur(18px);
+    animation-duration: 18s;
+}
+
+.cloud-4 {
+    bottom: -5%;
+    left: -15%;
+    width: 1000px;
+    height: 350px;
+}
+
+.cloud-5 {
+    bottom: -2%;
+    right: -12%;
+    width: 1000px;
+    height: 350px;
+    animation-delay: -8s;
+}
+
+
+/* Cloud movement */
+
+@keyframes cloud-drift {
+    from {
+        transform: translateX(-8%);
+    }
+
+    to {
+        transform: translateX(12%);
+    }
+}
+
+
+/* ========================================
+   03. AIRPLANE
+======================================== */
+
+.airplane {
+    position: absolute;
+    top: 45%;
+    left: 0;
+    z-index: 3;
+
+    width: clamp(100px, 16vw, 240px);
+
+    visibility: hidden;
+    color: var(--color-dark);
+
+    filter: drop-shadow(
+        0 12px 20px rgba(48, 37, 65, 0.2)
+    );
+
+    pointer-events: none;
+    will-change: transform;
+}
+
+.airplane svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    stroke-width: 1.3;
+    transform: rotate(45deg);
+}
+
+
+/* ========================================
+   04. SKIP INTRO BUTTON
+======================================== */
+
+.skip-intro {
+    position: absolute;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    padding: 0.875rem 1.5rem;
+
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    color: var(--color-dark);
+    background-color: rgba(240, 237, 248, 0.65);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: var(--radius-full);
+
+    backdrop-filter: blur(16px);
+
+    transition:
+        background-color 200ms ease,
+        transform 200ms ease,
+        color 200ms ease;
+}
+
+.skip-intro svg {
+    width: 18px;
+    height: 18px;
+}
+
+.skip-intro:hover {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    transform: translateY(-2px);
+}
+
+.skip-intro:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================
+   05. TEMPORARY PORTFOLIO SCREEN
+======================================== */
+
+.portfolio-header {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+}
+
+.portfolio-logo {
+    width: 80px;
+    height: auto;
+}
+
+.portfolio-placeholder {
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        150deg,
+        var(--color-light),
+        var(--color-lavender)
+    );
+}
+
+.portfolio-placeholder h1 {
+    color: var(--color-dark);
+}
+
+
+/* ========================================
+   06. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .cloud {
+        width: 500px;
+    }
+
+    .cloud-front {
+        width: 700px;
+    }
+
+    .skip-intro {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .portfolio-header {
+        top: 1rem;
+        left: 1rem;
+    }
+
+    .portfolio-logo {
+        width: 60px;
+    }
+}
+
+
+/* ========================================
+   07. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cloud {
+        animation: none;
+    }
+
+    .skip-intro {
+        transition: none;
+    }
+}

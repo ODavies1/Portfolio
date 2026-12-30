@@ -3,24 +3,76 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="In Transit — A creative portfolio showcasing graphic design, photography and creative development.">
+        content="In Transit — A creative portfolio showcasing graphic design and photography.">
 
     <title>In Transit | Portfolio</title>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+    <link rel="icon"
+        type="image/svg+xml"
+        href="/logos/favicon.svg">
 </head>
 
 <body>
 
-    <main>
-        <h1>In Transit</h1>
+    <!-- CINEMATIC INTRODUCTION -->
+    <section id="intro" class="intro"
+        aria-label="Portfolio introduction">
+
+        <!-- Background clouds -->
+        <div class="cloud cloud-back cloud-1"
+            aria-hidden="true"></div>
+
+        <div class="cloud cloud-back cloud-2"
+            aria-hidden="true"></div>
+
+        <!-- Middle clouds -->
+        <div class="cloud cloud-middle cloud-3"
+            aria-hidden="true"></div>
+
+        <!-- Airplane -->
+        <div class="airplane" id="airplane"
+            aria-hidden="true">
+            <i data-lucide="plane"></i>
+        </div>
+
+        <!-- Foreground clouds -->
+        <div class="cloud cloud-front cloud-4"
+            aria-hidden="true"></div>
+
+        <div class="cloud cloud-front cloud-5"
+            aria-hidden="true"></div>
+
+        <!-- Skip introduction -->
+        <button id="skip-intro" class="skip-intro"
+            type="button">
+
+            Skip intro
+            <i data-lucide="arrow-right"
+                aria-hidden="true"></i>
+
+        </button>
+
+    </section>
+
+    <!-- MAIN PORTFOLIO -->
+    <main id="portfolio" tabindex="-1" hidden>
+
+        <header class="portfolio-header">
+            <img src="/logos/logo-primary.svg"
+                alt="OD monogram"
+                class="portfolio-logo">
+        </header>
+
+        <section class="portfolio-placeholder">
+            <h1>In Transit</h1>
+        </section>
+
     </main>
 
-    <!-- JavaScript -->
     <script type="module" src="/src/main.js"></script>
 
 </body>
