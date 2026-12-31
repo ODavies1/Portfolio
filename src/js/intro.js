@@ -1,3 +1,5 @@
+import { drawClouds } from './clouds.js';
+import { drawAircraft } from './aircraft.js';
 import gsap from 'gsap';
 
 
@@ -46,6 +48,8 @@ export function initIntro() {
             document.activeElement
         );
 
+        if (!immediate) intro.classList.add('departing');
+
         // Fade out the introduction.
         gsap.to(intro, {
             opacity: 0,
@@ -55,6 +59,9 @@ export function initIntro() {
             onComplete: () => {
 
                 intro.hidden = true;
+                intro.querySelectorAll('canvas').forEach(canvas => {
+                    canvas.width = canvas.height = 0;
+                });
 
                 if (moveFocus) {
                     portfolio.focus({
@@ -88,6 +95,9 @@ export function initIntro() {
     /* ========================================
        AIRPLANE FLIGHT ANIMATION
     ======================================== */
+
+    drawAircraft(airplane.querySelector('canvas'));
+    drawClouds(intro);
 
     flightTimeline = gsap.timeline({
 

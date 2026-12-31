@@ -5,6 +5,8 @@
 import './css/variables.css';
 import './css/global.css';
 import './css/intro.css';
+import './css/globe.css';
+import { initGlobe } from './js/globe.js';
 
 
 /* ========================================
@@ -13,8 +15,7 @@ import './css/intro.css';
 
 import {
     createIcons,
-    Plane,
-    ArrowRight
+    ChevronRight, Plus, Minus, LocateFixed, RotateCcw
 } from 'lucide';
 
 
@@ -31,8 +32,7 @@ import { initIntro } from './js/intro.js';
 
 createIcons({
     icons: {
-        Plane,
-        ArrowRight
+        ChevronRight, Plus, Minus, LocateFixed, RotateCcw
     }
 });
 
@@ -42,3 +42,4 @@ createIcons({
 ======================================== */
 
 initIntro();
+initGlobe();

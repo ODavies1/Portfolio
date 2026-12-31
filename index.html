@@ -22,36 +22,27 @@
     <section id="intro" class="intro"
         aria-label="Portfolio introduction">
 
-        <!-- Background clouds -->
-        <div class="cloud cloud-back cloud-1"
-            aria-hidden="true"></div>
-
-        <div class="cloud cloud-back cloud-2"
-            aria-hidden="true"></div>
-
-        <!-- Middle clouds -->
-        <div class="cloud cloud-middle cloud-3"
-            aria-hidden="true"></div>
-
-        <!-- Airplane -->
-        <div class="airplane" id="airplane"
-            aria-hidden="true">
-            <i data-lucide="plane"></i>
+        <div class="atmosphere" aria-hidden="true">
+            <canvas class="cloud cloud-back"></canvas>
+            <canvas class="cloud cloud-middle"></canvas>
+            <div class="airplane" id="airplane">
+                <canvas></canvas>
+            </div>
+            <canvas class="cloud cloud-front"></canvas>
         </div>
 
-        <!-- Foreground clouds -->
-        <div class="cloud cloud-front cloud-4"
-            aria-hidden="true"></div>
-
-        <div class="cloud cloud-front cloud-5"
-            aria-hidden="true"></div>
+        <div class="intro-title">
+            <p class="byline">Seyi Davies</p>
+            <h1>In <em>Transit</em>.</h1>
+            <p class="tagline">A creative journey around the world</p>
+        </div>
 
         <!-- Skip introduction -->
         <button id="skip-intro" class="skip-intro"
             type="button">
 
             Skip intro
-            <i data-lucide="arrow-right"
+            <i data-lucide="chevron-right"
                 aria-hidden="true"></i>
 
         </button>
@@ -60,17 +51,45 @@
 
     <!-- MAIN PORTFOLIO -->
     <main id="portfolio" tabindex="-1" hidden>
-
-        <header class="portfolio-header">
-            <img src="/logos/logo-primary.svg"
-                alt="OD monogram"
-                class="portfolio-logo">
+        <canvas id="earth" tabindex="0" aria-label="Interactive Earth. Arrow keys rotate, plus and minus zoom, Home resets."></canvas>
+        <p id="map-status" role="status">Loading the atlas&hellip;</p>
+        <header class="atlas-header">
+            <div class="brand">In <em>Transit.</em><small>Seyi Davies</small></div>
+            <button id="explore" aria-controls="destinations">Explore</button>
+            <button id="replay"><i data-lucide="rotate-ccw"></i> Replay intro</button>
         </header>
 
-        <section class="portfolio-placeholder">
-            <h1>In Transit</h1>
+        <section class="statement">
+            <small>A creative portfolio</small>
+            <h1>Places.<br>Pixels.<br><em>Perspective.</em></h1>
+            <p>Exploring the world through a lens, and making sense of it through design.</p>
+            <div class="legend">Photography</div>
+            <div class="legend design">Design portfolio</div>
         </section>
 
+        <section id="destinations" aria-label="Explore the atlas">
+            <h2>Explore the atlas</h2>
+            <small id="trip-count"></small>
+            <div class="places" id="design"></div>
+            <select id="sort-trips" aria-label="Sort photography destinations">
+                <option value="recent">Recently visited (Recent–Older)</option>
+                <option value="oldest">Oldest visited (Older–Recent)</option>
+                <option value="az">Alphabetical (A–Z)</option>
+                <option value="za">Alphabetical (Z–A)</option>
+            </select>
+            <div class="places" id="trips"></div>
+        </section>
+        <div id="pin-label" role="status" hidden></div>
+
+        <div class="map-tools">
+            <div class="zoom" role="group" aria-label="Globe controls">
+                <button id="out" aria-label="Zoom out"><i data-lucide="minus"></i></button>
+                <button id="reset" aria-label="Reset view"><i data-lucide="locate-fixed"></i></button>
+                <button id="in" aria-label="Zoom in"><i data-lucide="plus"></i></button>
+            </div>
+            <p>Drag to rotate &nbsp; &middot; &nbsp; <span>Scroll</span> to zoom</p>
+        </div>
+        <footer><small>Design &amp; photography</small><small>Est. in the Netherlands</small></footer>
     </main>
 
     <script type="module" src="/src/main.js"></script>

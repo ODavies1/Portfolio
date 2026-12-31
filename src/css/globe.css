@@ -1,0 +1,343 @@
+/* 1. Sky and full-screen globe */
+#portfolio {
+    --diameter: 60vh;
+    --line: 1px solid #63469540;
+    --serif: 'Times New Roman', var(--font-heading);
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 42% 24% at 11% 11%, #f8f6ffcf 20%, transparent 85%),
+        radial-gradient(ellipse 30% 23% at 98% 37%, #faf6ffbd 24%, transparent 90%),
+        radial-gradient(ellipse 38% 23% at 15% 65%, #eee6f8ad, transparent),
+        linear-gradient(#849bd0, #abb9df 42%, #d2c8eb 65%, var(--color-light) 95%);
+}
+
+
+/* The dotted ring uses the globe diameter calculated in JavaScript. */
+#portfolio::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(var(--diameter) * 1.2);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px dashed #54447e38;
+    background: radial-gradient(circle, #f8edff66 58%, transparent 71%);
+}
+
+#earth {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+}
+
+#earth:active { cursor: grabbing; }
+#earth:focus-visible { outline-offset: -4px; }
+#map-status { position: absolute; top: 49%; width: 100%; text-align: center; }
+
+/* 2. Shared button and label styles */
+:where(#portfolio) button { background: transparent; border: 0; color: inherit; }
+:where(#portfolio) button:hover { color: var(--color-primary); background: #ffffff40; }
+:where(#portfolio) small {
+    display: block;
+    font: 500 clamp(10px, 0.62vw, 14px) var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+
+/* 3. Header and footer */
+.atlas-header, #portfolio footer {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#portfolio footer {
+    left: 4.5%;
+    right: 4.5%;
+}
+
+/* The background spans the screen. Only the content is inset. */
+.atlas-header {
+    --twilight: #7656a6;
+    inset: 0 0 auto;
+    padding-inline: 4.5%;
+    z-index: 3;
+    transition: background-color 220ms ease, backdrop-filter 220ms ease;
+    height: clamp(72px, 9.5dvh, 118px);
+    border-bottom: var(--line);
+    font-size: clamp(14px, 0.8vw, 18px);
+}
+
+.brand {
+    font: clamp(28px, 2vw, 46px)/1 var(--serif);
+    letter-spacing: -0.07em;
+}
+
+.brand small { margin-top: 5px; }
+#explore {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 1em;
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    background-color: transparent;
+    color: var(--color-dark);
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+/* The active page underline stays independent of the pill border. */
+#explore::after {
+    content: '';
+    position: absolute;
+    left: 1em;
+    right: 1em;
+    bottom: -1px;
+    height: 1px;
+    background: currentColor;
+    transition: opacity 220ms ease;
+}
+
+#explore:hover {
+    background-color: var(--color-lavender);
+    border-color: var(--twilight);
+}
+
+#explore:active {
+    background-color: var(--twilight);
+    border-color: var(--twilight);
+    color: white;
+}
+
+#explore:hover::after, #explore:active::after { opacity: 0; }
+
+#explore:focus-visible {
+    outline: 3px solid var(--twilight);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atlas-header, #explore, #explore::after { transition: none; }
+}
+
+#replay {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: var(--radius-full);
+    border: var(--line);
+}
+
+#replay svg { width: 1em; height: 1em; }
+#portfolio footer { bottom: 0; height: 5dvh; border-top: var(--line); pointer-events: none; }
+
+
+/* 4. Portfolio text on the left and destination list on the right */
+.statement, #destinations {
+    position: absolute;
+    top: 52%;
+    transform: translateY(-50%);
+    width: 20%;
+    font-size: clamp(12px, 0.74vw, 17px);
+}
+
+.statement { left: 7%; pointer-events: none; }
+.statement small::before {
+    content: '';
+    display: inline-block;
+    width: 2em;
+    margin-right: 0.75em;
+    vertical-align: middle;
+    border-top: 1px solid;
+}
+
+.statement h1 {
+    font: min(4.65vw, 9dvh)/0.94 var(--serif);
+    letter-spacing: -0.075em;
+    margin: 0.22em 0 0.36em;
+}
+
+.statement p {
+    max-width: 13em;
+    font-size: clamp(15px, 1.05vw, 24px);
+    color: #504563;
+    margin-bottom: 2em;
+}
+
+.legend { margin-top: 0.55em; font-weight: 500; }
+.legend::before, .places button::after {
+    content: '';
+    display: inline-block;
+    width: 0.65em;
+    height: 0.65em;
+    border-radius: 50%;
+    background: #C94C3E;
+    margin-right: 0.6em;
+}
+
+.design::before, #design button::after { background: #E5AF39; }
+#destinations {
+    right: 6%;
+    width: 22%;
+    max-height: 73dvh;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+#sort-trips {
+    margin: 10px 0;
+    width: 100%;
+    padding: 8px;
+    color: var(--color-dark);
+    font: 400 clamp(12px, 0.75vw, 15px) var(--font-body);
+    background: #f0edf877;
+    border: var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#trips {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #7656a688 transparent;
+}
+
+#design, #sort-trips { flex-shrink: 0; }
+.places button { padding: 7px 0; }
+.places button:focus-visible { outline-offset: -3px; }
+.places button[aria-pressed="true"] {
+    background: #f0edf888;
+    box-shadow: inset 3px 0 #7656a6;
+}
+.places button[aria-pressed="true"] span:first-child { padding-left: 5px; }
+
+#pin-label {
+    position: absolute;
+    transform: translateX(-50%);
+    pointer-events: none;
+    max-width: 90vw;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 10px;
+    background: var(--color-light);
+    border-radius: 5px;
+    box-shadow: 0 3px 12px #30254140;
+}
+
+#destinations h2 { font: clamp(24px, 1.5vw, 36px) var(--font-heading); letter-spacing: -0.015em; }
+#destinations > small { margin: 0.35em 0 1.2em; }
+.places { border-bottom: var(--line); }
+.places button {
+    display: grid;
+    grid-template-columns: 2.4em 1fr auto;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    min-height: clamp(48px, 6.9dvh, 90px);
+    border-top: var(--line);
+}
+
+.places span:first-child { font-size: 0.85em; letter-spacing: 0.08em; color: #665780; }
+.places span + span { font: clamp(17px, 1vw, 25px) var(--serif); }
+.places small {
+    text-transform: none;
+    letter-spacing: normal;
+    font: 400 clamp(11px, 0.62vw, 15px) var(--font-body);
+    color: #514762;
+    margin-top: 3px;
+}
+
+
+/* 5. Zoom buttons and instructions */
+.map-tools {
+    position: absolute;
+    left: 50%;
+    bottom: min(8%, calc(20dvh - 82px));
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.zoom {
+    display: inline-flex;
+    border: var(--line);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    background: #f0edf8dc;
+    pointer-events: auto;
+}
+
+.zoom button { width: clamp(48px, 3vw, 64px); height: 44px; }
+.zoom svg { margin: auto; width: 19px; }
+.zoom button + button { border-left: var(--line); }
+.zoom button:focus-visible { outline-offset: -4px; }
+.map-tools p { font-size: clamp(12px, 0.72vw, 16px); margin-top: 8px; }
+
+/* 6. When zoomed in, make room for the larger globe. */
+.close-up #destinations:not(.open) { display: none; }
+.close-up .statement, .close-up::before, .close-up footer small, .close-up .map-tools p { visibility: hidden; }
+.close-up .atlas-header {
+    background-color: #f0edf8e0;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+@media (pointer: coarse) {
+    .map-tools span { font-size: 0; }
+    .map-tools span::after { content: 'Pinch'; font-size: 13px; }
+}
+
+
+/* Explore opens this menu when the side list is hidden. */
+#destinations.open {
+    display: flex;
+    position: fixed;
+    right: 4.5%;
+    top: max(75px, 10dvh);
+    width: min(340px, 91vw);
+    max-height: min(78dvh, calc(100dvh - 85px));
+    overflow: auto;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--color-light);
+    z-index: 4;
+    transform: none;
+}
+
+
+/* 7. Smaller screens and landscape phones */
+@media (max-width: 900px), (max-aspect-ratio: 5/4), (max-height: 550px) {
+    #destinations, .statement, #portfolio footer { display: none; }
+    .map-tools { bottom: max(3%, env(safe-area-inset-bottom)); }
+    #replay { padding: 8px; font-size: 12px; }
+    .brand { font-size: 24px; }
+    .brand small { font-size: 9px; }
+    #portfolio::before { width: min(95vw, calc(var(--diameter) * 1.15)); }
+}
+
+@media (max-height: 550px) {
+    .atlas-header { height: 56px; }
+    .map-tools p, #destinations.open > small { display: none; }
+    #destinations.open { padding: 10px; top: 56px; max-height: calc(100dvh - 60px); }
+    .map-tools { bottom: 2%; }
+}
+
+@media (max-width: 360px) {
+    #replay { font-size: 0; }
+    #replay svg { width: 18px; height: 18px; }
+}
+

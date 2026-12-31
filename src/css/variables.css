@@ -1,0 +1,10 @@
+:root {
+    --color-primary: #35134f;
+    --color-dark: #302541;
+    --color-sky: #8496d4;
+    --color-lavender: #c9bce8;
+    --color-light: #f0edf8;
+    --font-body: 'Roboto', sans-serif;
+    --font-heading: 'Denora', serif;
+    --radius-full: 999px;
+}
