@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/logos/favicon.svg">
+    <title>Photography | In Transit</title>
+</head>
+<body class="exhibition">
+    <header class="atlas-header">
+        <a class="brand" href="./?atlas">In <em>Transit.</em><small>Seyi Davies</small></a>
+        <button id="shut" aria-label="Close journal" hidden><i data-lucide="x"></i><span>Close journal</span></button>
+        <a class="back" href="./?atlas"><i data-lucide="arrow-left"></i> Back to atlas</a>
+    </header>
+    <main data-state="closed">
+        <div id="reader">
+            <section id="book" aria-label="Photographic journal">
+                <div id="pages" inert></div>
+                <div id="lid">
+                    <button id="front" aria-label="Open journal">
+                        <span class="imprint"><em>In Transit.</em><small id="volume"></small></span>
+                        <small>Photographic journal</small>
+                        <span id="coverName"></span>
+                        <img id="jacketPhoto" alt="">
+                        <span class="imprint"><small id="origin"></small><img src="/logos/logo-white.svg" alt="OD"></span>
+                    </button>
+                    <div id="inside" inert></div>
+                </div>
+                <button class="corner" id="left" aria-label="Turn back"></button>
+                <button class="corner" id="right" aria-label="Turn forward"></button>
+                <button id="bookmark" aria-label="Page overview" title="Page overview" aria-haspopup="dialog"></button>
+            </section>
+        </div>
+        <div class="controls">
+            <button id="openBook">Open journal <i data-lucide="arrow-right"></i></button>
+            <button id="prevPage" aria-label="Previous page"><i data-lucide="chevron-left"></i></button>
+            <div class="meter">
+                <output aria-live="polite"></output>
+                <div class="track"><div id="progress"></div></div>
+            </div>
+            <button id="nextPage" aria-label="Next page"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <nav aria-label="Destinations">
+            <a id="previous"><i data-lucide="arrow-left"></i><span></span></a>
+            <a id="next"><span></span><i data-lucide="arrow-right"></i></a>
+        </nav>
+    </main>
+    <dialog id="overview" aria-label="Journal contents">
+        <form method="dialog"><h2>Contents</h2><button aria-label="Close overview"><i data-lucide="x"></i></button></form>
+        <div id="thumbs"></div>
+    </dialog>
+    <dialog id="viewer" aria-label="Full-screen photograph">
+        <button id="close" aria-label="Close" autofocus><i data-lucide="x"></i></button>
+        <img alt="">
+        <div>
+            <button id="older" aria-label="Previous photograph"><i data-lucide="chevron-left"></i></button>
+            <p aria-live="polite"></p>
+            <button id="newer" aria-label="Next photograph"><i data-lucide="chevron-right"></i></button>
+        </div>
+    </dialog>
+    <script type="module" src="/src/js/gallery.js"></script>
+</body>
+</html>

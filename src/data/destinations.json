@@ -18,7 +18,8 @@
         "startDate": "2025-12-28",
         "endDate": "2026-01-03",
         "type": "photography",
-        "provisionalLocation": true
+        "provisionalLocation": true,
+        "folder": "gran-canaria"
     },
     {
         "id": "lisbon",
@@ -28,7 +29,8 @@
         "longitude": -9.1498,
         "startDate": "2025-08-25",
         "endDate": "2025-08-31",
-        "type": "photography"
+        "type": "photography",
+        "folder": "lisbon"
     },
     {
         "id": "athens",
@@ -38,7 +40,8 @@
         "longitude": 23.72784,
         "startDate": "2025-08-15",
         "endDate": "2025-08-20",
-        "type": "photography"
+        "type": "photography",
+        "folder": "athens"
     },
     {
         "id": "de-haar",
@@ -48,7 +51,8 @@
         "longitude": 4.9863,
         "startDate": "2024-09-14",
         "endDate": "2024-09-14",
-        "type": "photography"
+        "type": "photography",
+        "folder": "kasteel-de-haar"
     },
     {
         "id": "istanbul",
@@ -58,7 +62,8 @@
         "longitude": 28.98331,
         "startDate": "2024-08-23",
         "endDate": "2024-08-29",
-        "type": "photography"
+        "type": "photography",
+        "folder": "istanbul"
     },
     {
         "id": "barcelona",
@@ -68,7 +73,8 @@
         "longitude": 2.15899,
         "startDate": "2024-08-15",
         "endDate": "2024-08-21",
-        "type": "photography"
+        "type": "photography",
+        "folder": "barcelona"
     },
     {
         "id": "rome",
@@ -79,7 +85,8 @@
         "startDate": "2023-12-30",
         "endDate": "2024-01-03",
         "type": "photography",
-        "provisionalEndDate": true
+        "provisionalEndDate": true,
+        "folder": "rome"
     },
     {
         "id": "paris",
@@ -89,7 +96,8 @@
         "longitude": 2.3486,
         "startDate": "2022-08-15",
         "endDate": "2022-08-18",
-        "type": "photography"
+        "type": "photography",
+        "folder": "paris"
     },
     {
         "id": "vienna",
@@ -99,7 +107,8 @@
         "longitude": 16.37208,
         "startDate": "2022-08-12",
         "endDate": "2022-08-14",
-        "type": "photography"
+        "type": "photography",
+        "folder": "vienna"
     },
     {
         "id": "wondr",
@@ -109,6 +118,7 @@
         "longitude": 4.91985073,
         "startDate": "2021-11-13",
         "endDate": "2021-11-13",
-        "type": "photography"
+        "type": "photography",
+        "folder": "wondr-amsterdam"
     }
 ]

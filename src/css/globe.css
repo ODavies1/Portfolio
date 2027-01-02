@@ -216,13 +216,12 @@
 }
 
 #design, #sort-trips { flex-shrink: 0; }
-.places button { padding: 7px 0; }
+.places button::after { margin-right: 0; }
 .places button:focus-visible { outline-offset: -3px; }
 .places button[aria-pressed="true"] {
     background: #f0edf888;
     box-shadow: inset 3px 0 #7656a6;
 }
-.places button[aria-pressed="true"] span:first-child { padding-left: 5px; }
 
 #pin-label {
     position: absolute;
@@ -241,6 +240,7 @@
 #destinations > small { margin: 0.35em 0 1.2em; }
 .places { border-bottom: var(--line); }
 .places button {
+    padding: 7px 12px;
     display: grid;
     grid-template-columns: 2.4em 1fr auto;
     align-items: center;

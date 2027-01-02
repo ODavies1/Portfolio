@@ -118,7 +118,7 @@ export async function initGlobe() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const atlas = document.querySelector('#destinations');
     const explore = document.querySelector('#explore');
-    document.querySelector('#replay').onclick = () => location.reload();
+    document.querySelector('#replay').onclick = () => location.assign(import.meta.env.BASE_URL);
 
     // On small screens the destination list opens from the header.
     function showAtlas(open) {
@@ -182,8 +182,19 @@ export async function initGlobe() {
 
     const home = { lat: 46, lon: 5.3, zoom: 1 };
     // GSAP moves the current view towards the requested target.
-    const view = { ...home };
-    const target = { ...home };
+    const sort = document.querySelector('#sort-trips');
+    const list = document.querySelector('#trips');
+    let saved;
+    if (new URLSearchParams(location.search).has('atlas')) {
+        try {
+            saved = JSON.parse(sessionStorage.getItem('transit-atlas'));
+        } catch {
+            // Private browsing may disable storage. Use the home view.
+        }
+    }
+    const view = saved?.view || { ...home };
+    const target = { ...view };
+    portfolio.classList.toggle('close-up', view.zoom > 1.18);
     let radius;
     const pins = makePins(scene, earth, canvas, selectPlace);
     const setSelected = setupAtlas(selectPlace, place => {
@@ -245,7 +256,28 @@ export async function initGlobe() {
         showAtlas(false);
     }
 
+    // Save the view before the pin animation so Back returns to the same spot.
+    let openingGallery = false;
+    window.addEventListener('pageshow', event => {
+        if (event.persisted && openingGallery) location.reload();
+    });
+
     function selectPlace(place) {
+        if (openingGallery) return;
+        if (place.type === 'photography') {
+            openingGallery = true;
+            const { lat, lon, zoom } = view;
+            const state = { view: { lat, lon, zoom }, sort: sort.value, scroll: list.scrollTop };
+            try {
+                sessionStorage.setItem('transit-atlas', JSON.stringify(state));
+            } catch {
+                // Galleries still work when storage is disabled.
+            }
+            history.replaceState(null, '', '?atlas');
+            gsap.delayedCall(reduced.matches ? 0 : 0.75, () => {
+                location.assign('gallery.html?destination=' + encodeURIComponent(place.id));
+            });
+        }
         setSelected(place);
         pins.select(place);
         focusPlace(place.latitude, place.longitude, 1.15);
@@ -301,6 +333,11 @@ export async function initGlobe() {
     window.addEventListener('resize', resize);
     canvas.addEventListener('webglcontextrestored', resize);
     resize();
+    if (saved) {
+        sort.value = saved.sort;
+        sort.dispatchEvent(new Event('change'));
+        list.scrollTop = saved.scroll;
+    }
     status.hidden = true;
 }
 

@@ -1,0 +1,540 @@
+/* 1. Page colours and shared atlas header */
+.exhibition {
+    --line: 1px solid #63469540;
+    --serif: 'Times New Roman', var(--font-heading);
+    background-color: var(--color-light);
+    background-image: radial-gradient(ellipse at 50% 40%, #fff9ec88, transparent 70%), linear-gradient(160deg, #abbde2, #dfd6f1 48%, var(--color-light));
+    background-size: 100% 110vh;
+    background-repeat: no-repeat;
+}
+.exhibition .atlas-header { position: relative; }
+small {
+    display: block;
+    font: 500 11px var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+}
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: var(--line);
+    border-radius: var(--radius-full);
+}
+.back svg {
+    width: 18px;
+    height: 18px;
+}
+.back:hover { background: var(--color-lavender); }
+:focus-visible {
+    outline: 3px solid #7656a6;
+    outline-offset: 4px;
+}
+/* 2. Size the whole book from the available height as well as width. */
+main {
+    min-height: 0;
+    width: 91%;
+    margin: auto;
+    position: relative;
+    padding-top: 4svh;
+}
+button {
+    background: transparent;
+    border: 0;
+}
+#book {
+    position: relative;
+    width: min(94%, 118svh, calc(143svh - 185px), 1420px);
+    aspect-ratio: 1.56;
+    margin: auto;
+    container-type: inline-size;
+
+}
+#pages, .sheet, .face {
+    position: absolute;
+    inset: 0;
+}
+#pages {
+    /* JavaScript reads this value when the screen changes size. */
+    --pages: 2;
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+}
+.page, .face { background: #fbf8f1; }
+.page {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #5037250a, transparent 4%, transparent 85%, #80644f0a 93%, #36211836 100%);
+}
+.verso::after { transform: scaleX(-1); }
+.page small {
+    font-size: clamp(9px, 1cqw, 15px);
+    letter-spacing: .18em;
+}
+.title, .opening {
+    flex-direction: column;
+    text-align: center;
+    padding: 3cqw;
+}
+.title > small, .logo {
+    position: absolute;
+    top: 5cqw;
+}
+.logo {
+    top: auto;
+    bottom: 5cqw;
+    width: 5.6cqw;
+}
+h1 {
+    font-size: 7.6cqw;
+    line-height: 1.08;
+    margin: 2cqw auto;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.page p { font-size: clamp(12px, 1.36cqw, 21px); }
+.title div small, .opening div small { color: #7656a6; }
+.title div::after {
+    content: '';
+    display: block;
+    margin: 3cqw auto 0;
+    width: 4cqw;
+    border-bottom: 2px solid #c29447;
+}
+
+/* 3. Photographs always fit their frames. */
+.print {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1cqw, 15px);
+    position: relative;
+    width: 85%;
+    height: 85%;
+    cursor: zoom-in;
+}
+.print img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .35s ease;
+}
+.print svg {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    background: #fffc;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .25s;
+}
+.print:focus-visible svg { opacity: 1; }
+@media (hover: hover) {
+    .print:hover img { transform: scale(1.018); }
+    .print:hover svg { opacity: 1; }
+}
+.full .print {
+    width: 89%;
+    height: 91%;
+}
+.inset .print {
+    width: 64%;
+    height: 65%;
+}
+.double {
+    flex-direction: column;
+    gap: 3%;
+}
+.double .print {
+    height: 41%;
+    width: 55%;
+    margin-right: 27%;
+}
+.double .print + .print { margin: 0 0 0 27%; }
+.wide .print {
+    position: absolute;
+    width: 200%;
+    left: 0;
+    height: 89%;
+}
+.wide.verso .print { left: -100%; }
+.wide:hover .print img { transform: none; }
+.wide.recto svg { left: 25%; }
+.wide.verso svg { left: 75%; }
+
+/* Title leaf and print captions */
+.long .title h1 { font-size: 5.8cqw; }
+.page .coordinates {
+    margin-top: 1cqw;
+    font: 400 clamp(10px, 1.18cqw, 17px) var(--font-body);
+    letter-spacing: .08em;
+}
+.frame {
+    display: block;
+    min-height: 0;
+    width: 100%;
+    position: relative;
+}
+.frame img { max-height: 100%; }
+.caption {
+    width: 94%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    text-align: left;
+    gap: 5px;
+    font: 400 clamp(13px, 1.65cqw, 25px)/1.15 var(--font-heading);
+}
+.caption span { overflow-wrap: anywhere; }
+.caption small {
+    white-space: nowrap;
+    letter-spacing: .08em;
+}
+.double .caption { font-size: clamp(12px, 1.36cqw, 21px); }
+
+.double .caption small { font-size: clamp(9px, .9cqw, 14px); }
+.wide .caption { width: 80%; }
+.single .caption { font-size: clamp(13px, 4cqw, 21px); }
+.single .double .caption { font-size: clamp(12px, 3.8cqw, 17px); }
+.single .opening { padding: 5% 4%; }
+.single .opening h1 { margin: 1.5cqw 0; }
+.single .opening .print { height: 60%; }
+.single .opening .coordinates { font-size: 10px; }
+.single .opening div { max-width: 82%; }
+
+/* 4. The paper strips have a shared vanishing point at the spine. */
+.sheet {
+    perspective: 315cqw;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(42,27,45,var(--shadow)) var(--spine, 50%), transparent);
+}
+.strip {
+    position: absolute;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+}
+.face {
+    overflow: hidden;
+    backface-visibility: hidden;
+}
+.reverse { transform: rotateY(180deg); }
+.face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#ffffff15, transparent 60%, rgb(255 255 255 / var(--shine))), rgb(53 34 29 / var(--shade));
+}
+
+#pages[inert] ~ button {
+    opacity: 0;
+    pointer-events: none;
+}
+#book > button { transition: opacity .16s; }
+#pages[inert] { z-index: 1; }
+#reader { isolation: isolate; }
+
+/* 5. Folded corners and woven bookmark */
+.corner {
+    position: absolute;
+    bottom: 0;
+    width: max(44px, 6%);
+    aspect-ratio: 1;
+}
+#left {
+    left: 0;
+    transform: scaleX(-1);
+}
+#right { right: 0; }
+.corner:disabled { visibility: hidden; }
+.corner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 48%, #806c5d40 49%, #fffef9 52%, #d2c8bc 74%, #95897d);
+    transform: scale(.48);
+    transform-origin: bottom right;
+    transition: transform .3s;
+}
+.corner:hover::before, .corner:focus-visible::before { transform: scale(1); }
+#bookmark {
+    position: absolute;
+    top: -5px;
+    right: 6%;
+    width: 44px;
+    height: clamp(54px, 7cqw, 92px);
+    filter: drop-shadow(1px 3px 2px #33270a47);
+}
+#bookmark::before {
+    content: '';
+    display: block;
+    margin: auto;
+    height: 100%;
+    width: 64%;
+    background: repeating-linear-gradient(0deg, #602e080f 0 1px, transparent 1px 3px),
+                linear-gradient(90deg, #956522, #eac775 10%, #ce993d 50%, #e1b458 90%, #926325);
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+    transition: transform .2s;
+    transform-origin: top;
+}
+#bookmark:hover::before { transform: scaleY(1.1); }
+
+/* 6. Page controls and destination links */
+.controls, nav, nav a, #overview form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.controls {
+    justify-content: center;
+    gap: 22px;
+    margin: 3.5svh auto 0;
+}
+.controls button, #overview form button {
+    border: var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+}
+.controls button:hover:enabled, #overview button:hover { background: var(--color-lavender); }
+.controls button {
+    background: #faf7ffe6;
+    border-color: #7656a688;
+}
+.controls button:disabled { opacity: .5; }
+
+.meter {
+    text-align: center;
+    width: clamp(96px, 10vw, 170px);
+    font-size: 13px;
+    letter-spacing: .16em;
+}
+.track {
+    height: 2px;
+    margin-top: 7px;
+    background: #36254126;
+}
+#progress {
+    height: 100%;
+    background: #7656a6;
+    transition: width .4s;
+}
+nav {
+    margin-top: -44px;
+    height: 44px;
+    pointer-events: none;
+}
+nav a {
+    font-size: 14px;
+    max-width: 29%;
+    gap: 10px;
+    pointer-events: auto;
+}
+nav a:hover { color: #7656a6; }
+nav svg {
+    width: 18px;
+    flex-shrink: 0;
+}
+#next { text-align: right; }
+
+/* 7. Bookmark overview */
+#overview {
+    margin: auto;
+    width: min(92vw, 800px);
+    max-height: 82dvh;
+    padding: 0 4% 28px;
+    background: var(--color-light);
+    color: inherit;
+    border: none;
+}
+#overview::backdrop { background: #201830ab; }
+#overview form {
+    position: sticky;
+    top: 0;
+    background: inherit;
+    padding: 20px 0;
+}
+#thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(104px,1fr));
+    gap: 16px;
+}
+#thumbs button {
+    padding: 8px;
+    font-size: 13px;
+    scroll-margin-top: 100px;
+}
+#thumbs img {
+    width: 100%;
+    height: 132px;
+    object-fit: contain;
+    margin-bottom: 6px;
+}
+#thumbs [aria-current] { background: var(--color-lavender); }
+
+/* 8. Full-screen photo viewer */
+html:has(dialog[open]) { overflow: hidden; }
+#viewer[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 64px 3% 12px;
+    border: none;
+    background: #211a2d;
+    color: white;
+}
+#viewer img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+#viewer div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding-top: 12px;
+}
+#viewer button {
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff66;
+    border-radius: 50%;
+    background: transparent;
+    width: 44px;
+    height: 44px;
+}
+#viewer button:hover, #viewer button:focus-visible {
+    background: #7656a6;
+    outline-color: white;
+}
+#close {
+    position: absolute;
+    top: 10px;
+    right: 3%;
+}
+
+/* 9. Small screens show one page at a time. */
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+    #pages {
+        --pages: 1;
+        --spine: 0%;
+    }
+    main {
+        width: 100%;
+        padding: 0;
+    }
+    #reader {
+        overflow: clip;
+        padding: 4svh 0;
+    }
+    #book {
+        width: min(90%, 50svh);
+        aspect-ratio: .77;
+    }
+    .page { width: 100%; }
+    .page::after { background: linear-gradient(90deg, #36211825, transparent 5%, transparent 98%, #5037250a); }
+    .opening { gap: 3%; }
+    .opening > small, .logo { display: none; }
+    h1 { font-size: 7.6cqw; }
+    .opening .print { height: 60%; }
+    .wide .print { width: 100%; }
+    .wide.recto svg { left: 50%; }
+    .sheet { perspective: 520cqw; }
+    .back {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+    .controls { margin: 0 auto; }
+    nav {
+        margin: 2svh 5% 0;
+        height: auto;
+        padding-bottom: 10px;
+    }
+    nav a {
+        max-width: 46%;
+        font-size: 12px;
+    }
+}
+/* 10. Short landscape screens can still show a spread. */
+@media (max-height: 540px) and (min-aspect-ratio: 5/4) {
+    #pages {
+        --pages: 2;
+        --spine: 50%;
+    }
+    #book {
+        width: min(80vw, 101svh);
+        aspect-ratio: 1.56;
+    }
+    main {
+        padding: 2svh 0 0;
+        width: 94%;
+    }
+    .controls { margin-top: 2svh; }
+    #reader {
+        overflow: visible;
+        padding: 0;
+    }
+    nav {
+        margin: -44px 0 0;
+        height: 44px;
+        padding: 0;
+    }
+    nav a {
+        max-width: 27%;
+        font-size: 11px;
+    }
+    .controls { gap: 6px; }
+    .meter {
+        width: 58px;
+        font-size: 11px;
+    }
+    .page { width: 50%; }
+    .wide .print { width: 200%; }
+    .title > small, .logo { display: block; }
+    .page small { font-size: 7px; }
+    .page p { font-size: 10px; }
+    h1 { font-size: 4.65cqw; }
+    .corner { width: 36px; }
+    .caption, .double .caption { font-size: 10px; }
+    .double .print { width: 68%; }
+    .double .caption { width: 100%; }
+    .double .caption small { font-size: 7px; }
+    .page .coordinates { font-size: 8px; }
+}
+
+@media (max-width: 375px) {
+    .back {
+        font-size: 11px;
+        padding: 7px;
+    }
+    .brand { font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before { transition: none !important; }
+}
+

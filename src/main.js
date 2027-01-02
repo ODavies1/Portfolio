@@ -41,5 +41,10 @@ createIcons({
    INITIALISE PORTFOLIO
 ======================================== */
 
-initIntro();
+if (new URLSearchParams(location.search).has('atlas')) {
+    document.querySelector('#intro').hidden = true;
+    document.querySelector('#portfolio').hidden = false;
+} else {
+    initIntro();
+}
 initGlobe();

@@ -1,0 +1,182 @@
+/* 1. Cloth, board and paper edges. The book keeps its open dimensions throughout. */
+#book {
+    --rim: clamp(5px, .7vw, 10px);
+    --gold: #e9c180;
+    --cloth: repeating-linear-gradient(90deg, #ffffff0a 0 1px, transparent 1px 3px),
+             repeating-linear-gradient(0deg, #10051d1a 0 1px, transparent 1px 3px);
+    --paper-shadow: 0 1px #ae9e92, 0 2px #fff9ef, 0 3px #ab9a90, 0 4px #f4ede3,
+                    0 5px 5px #160c278c, 0 0 4px #1a112b9c;
+    --board-shadow: 0 3px #2c103f, 0 5px #200f31, 0 9px 10px #21113842,
+                    0 25px 42px -10px #29194166;
+}
+#book::before, #front, #inside {
+    position: absolute;
+    inset: calc(-1 * var(--rim));
+    border-radius: 4px;
+    background: var(--cloth), var(--color-primary);
+    box-shadow: var(--board-shadow);
+}
+#book::before { content: ''; }
+#pages { box-shadow: var(--paper-shadow); }
+#book:not(.single) .recto::after {
+    background: linear-gradient(90deg, #3822150a, transparent 5% 78%, #74543908 89%, #5737211f 97%, #301a0f4a);
+}
+#book:not(.single) .verso::after {
+    background: linear-gradient(90deg, #38221509, transparent 4% 81%, #946a4509 91%, #57372125 98%, #301a0f55);
+}
+
+/* 2. While closed, only the right half of the paper stack is visible. */
+main:not([data-state="open"]) #book:not(.single) { translate: calc((var(--progress, 0) - 1) * 25%) 0; }
+main:not([data-state="open"]) #book:not(.single)::before { left: 50%; }
+main:not([data-state="open"]) #pages { box-shadow: none; }
+main:not([data-state="open"]) #book:not(.single) #pages > :first-child { visibility: hidden; }
+main:not([data-state="open"]) #pages > :last-child { box-shadow: var(--paper-shadow); }
+main:not([data-state="open"]) .corner,
+main:not([data-state="open"]) #bookmark,
+main:not([data-state="open"]) .controls > :not(#openBook),
+[data-state="open"] #lid, [data-state="open"] .controls #openBook { display: none; }
+[data-state="moving"] #book { perspective: 320cqw; }
+[data-state="moving"] #lid, [data-state="moving"] #openBook { pointer-events: none; }
+[data-state="moving"] #openBook { opacity: 0; }
+[data-state="moving"] #pages::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 50%;
+    opacity: var(--light);
+    background: linear-gradient(90deg, #20102c66, transparent);
+}
+#lid {
+    position: absolute;
+    inset: 0 0 0 50%;
+    z-index: 2;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    /* The board swings a half turn on desktop. */
+    --turn: -180deg;
+    transform: rotateY(calc(var(--progress, 0) * var(--turn)));
+}
+.single #lid {
+    left: 0;
+    --turn: -110deg;
+}
+#inside, #front { backface-visibility: hidden; }
+#inside {
+    transform: rotateY(180deg) translateZ(2px);
+    padding: var(--rim);
+}
+#inside .page {
+    width: 100%;
+    box-shadow: var(--paper-shadow);
+}
+#front, #inside { transition: box-shadow .25s, translate .25s; }
+#front::after, #inside::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, #ffffff32, transparent 50%, #1606225e);
+    opacity: var(--light, 0);
+    pointer-events: none;
+}
+@media (hover: hover) {
+    [data-state="closed"] #front:hover {
+        translate: 0 -4px;
+        box-shadow: var(--board-shadow), 0 18px 30px #24103447;
+    }
+    [data-state="closed"] #front:active { translate: 0 -1px; }
+}
+
+/* 3. Cover typography scales with the width of one board. */
+#front {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6% 8% 6% 11%;
+    color: #e4d8ff;
+    background: linear-gradient(90deg, #1b0c2b70, #ffffff0f 3%, #13071d70 4.5%, #ffffff12 5%, transparent 6%),
+                var(--cloth), linear-gradient(115deg, #482064, var(--color-primary) 70%, #2a103f);
+}
+.imprint {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.imprint em {
+    font: italic 5.6cqw var(--serif);
+    letter-spacing: -.05em;
+}
+.imprint img {
+    width: 9cqw;
+    opacity: .84;
+}
+#front small {
+    font-size: clamp(8px, 2.45cqw, 16px);
+    letter-spacing: .17em;
+}
+#front > small {
+    color: var(--gold);
+    margin-top: 4%;
+}
+#coverName {
+    width: 100%;
+    font: 15cqw/1.05 var(--font-heading);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.long #coverName { font-size: 10cqw; }
+#jacketPhoto {
+    width: auto;
+    height: 51%;
+    min-height: 0;
+    object-fit: contain;
+    outline: 1px solid #deb670af;
+    outline-offset: 4px;
+    margin: 3% 0;
+}
+.long #jacketPhoto { height: 43%; }
+
+/* 4. Opening and closing controls */
+#shut:not([hidden]), .controls #openBook {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border-radius: 99px;
+    border: var(--line);
+    height: 44px;
+    width: auto;
+    font-size: 14px;
+}
+#shut {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+#shut svg, #openBook svg { width: 17px; }
+.controls #openBook {
+    background: var(--color-primary);
+    color: white;
+}
+.controls #openBook:hover { background: #562779; }
+#shut:hover { background: var(--color-lavender); }
+.controls button:enabled:active, #shut:active {
+    background: #7656a6;
+    color: white;
+}
+@media (max-width: 620px) {
+    #shut span { display: none; }
+    #shut:not([hidden]) {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        left: 45%;
+    }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 5/4) {
+    #front small { font-size: 2.6cqw; }
+
+}
+
