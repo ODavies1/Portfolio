@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { fillCover } from './covers.js';
 
 export function setupCover(place, volume, photo, onOpen) {
     const main = document.querySelector('main');
@@ -12,11 +13,7 @@ export function setupCover(place, volume, photo, onOpen) {
     let animation;
 
     // 1. Fill in the cover once for this destination.
-    const year = place.startDate.slice(0, 4);
-    document.querySelector('#volume').textContent = 'Vol. ' + volume;
-    document.querySelector('#coverName').textContent = place.name;
-    document.querySelector('#origin').textContent = place.country + '  ·  ' + year;
-    document.querySelector('#jacketPhoto').src = photo;
+    fillCover(front, place, volume, photo);
     front.setAttribute('aria-label', 'Open journal — ' + place.name);
     book.classList.toggle('long', place.name.length > 13);
 

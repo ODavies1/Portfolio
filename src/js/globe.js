@@ -256,6 +256,20 @@ export async function initGlobe() {
         showAtlas(false);
     }
 
+    // Returning from either destination keeps the current atlas view.
+    function saveView() {
+        const { lat, lon, zoom } = view;
+        const state = { view: { lat, lon, zoom }, sort: sort.value, scroll: list.scrollTop };
+        try {
+            sessionStorage.setItem('transit-atlas', JSON.stringify(state));
+        } catch {
+            // Galleries still work when storage is disabled.
+        }
+        history.replaceState(null, '', '?atlas');
+    }
+
+    document.querySelector('.sections a').addEventListener('click', saveView);
+
     // Save the view before the pin animation so Back returns to the same spot.
     let openingGallery = false;
     window.addEventListener('pageshow', event => {
@@ -266,14 +280,7 @@ export async function initGlobe() {
         if (openingGallery) return;
         if (place.type === 'photography') {
             openingGallery = true;
-            const { lat, lon, zoom } = view;
-            const state = { view: { lat, lon, zoom }, sort: sort.value, scroll: list.scrollTop };
-            try {
-                sessionStorage.setItem('transit-atlas', JSON.stringify(state));
-            } catch {
-                // Galleries still work when storage is disabled.
-            }
-            history.replaceState(null, '', '?atlas');
+            saveView();
             gsap.delayedCall(reduced.matches ? 0 : 0.75, () => {
                 location.assign('gallery.html?destination=' + encodeURIComponent(place.id));
             });

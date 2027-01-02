@@ -5,8 +5,7 @@ import '../css/gallery.css';
 import '../css/hardcover.css';
 import { gsap } from 'gsap';
 import { createIcons, ArrowLeft, ArrowRight, Expand, ChevronLeft, ChevronRight, X } from 'lucide';
-import destinations from '../data/destinations.json';
-import photos from '../data/photos.json';
+import { trips, photos, imageURL } from './covers.js';
 
 import { setupLightbox } from './lightbox.js';
 import { turnPage } from './pageTurn.js';
@@ -16,8 +15,9 @@ import { makePages } from './journal.js';
 createIcons({ icons: { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } });
 
 // 1. Read the destination from the address, for example ?destination=rome.
-const id = new URLSearchParams(location.search).get('destination');
-const trips = destinations.filter(trip => photos[trip.id]?.length);
+const params = new URLSearchParams(location.search);
+const id = params.get('destination');
+const fromLibrary = params.get('from') === 'journals';
 const tripIndex = trips.findIndex(trip => trip.id === id);
 const place = trips[tripIndex];
 const pictures = photos[id];
@@ -28,7 +28,7 @@ function twoDigits(value) {
 }
 
 function photoURL(photo) {
-    return import.meta.env.BASE_URL + 'images/photography/' + place.folder + '/' + encodeURIComponent(photo.name);
+    return imageURL(place, photo);
 }
 
 function fade(element) {
@@ -39,7 +39,10 @@ function fade(element) {
 
 function linkTrip(selector, trip) {
     const link = document.querySelector(selector);
-    link.href = 'gallery.html?destination=' + encodeURIComponent(trip.id);
+    // Keep the original route back through the whole reading session.
+    const query = new URLSearchParams(params);
+    query.set('destination', trip.id);
+    link.href = 'gallery.html?' + query;
     link.querySelector('span').textContent = trip.name;
 }
 
@@ -265,7 +268,15 @@ paper.ontouchend = event => {
     }
 };
 
-// 7. Return to the atlas.
+// 7. Return to the collection that opened this journal.
+if (fromLibrary) {
+    const backLink = document.querySelector('.back');
+    const query = new URLSearchParams(params);
+    query.delete('destination');
+    query.delete('from');
+    backLink.href = 'journals.html?' + query;
+    backLink.lastChild.textContent = ' Back to journals';
+}
 document.querySelector('.back').addEventListener('click', event => {
     if (reduced.matches || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();

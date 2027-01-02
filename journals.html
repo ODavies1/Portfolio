@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/logos/favicon.svg">
+    <title>The Journals | In Transit</title>
+</head>
+<body class="library">
+    <header class="atlas-header">
+        <a class="brand" href="./?atlas">In <em>Transit.</em><small>Seyi Davies</small></a>
+        <nav class="sections" aria-label="Portfolio">
+            <a href="./?atlas">Explore</a>
+            <a href="./journals.html" aria-current="page">Journals</a>
+        </nav>
+        <a id="replay" href="./" aria-label="Replay intro"><i data-lucide="rotate-ccw"></i> Replay intro</a>
+    </header>
+    <main>
+        <div class="collection-heading">
+            <h1>The Journals</h1>
+            <label>Sort by
+                <select id="sort">
+                    <option value="recent">Recent–Older</option>
+                    <option value="oldest">Older–Recent</option>
+                    <option value="az">A–Z</option>
+                    <option value="za">Z–A</option>
+                </select>
+            </label>
+        </div>
+        <ul id="shelf" aria-label="Photographic journals"></ul>
+    </main>
+    <script type="module" src="/src/js/journals.js"></script>
+</body>
+</html>

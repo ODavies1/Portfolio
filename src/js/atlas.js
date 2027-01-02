@@ -5,7 +5,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
 });
 
-function getCaption(place) {
+export function getCaption(place) {
     if (place.type === 'design') return 'Graphic design portfolio';
 
     const start = new Date(place.startDate);
@@ -14,7 +14,7 @@ function getCaption(place) {
 }
 
 // Dates are saved as YYYY-MM-DD, so they can be sorted like text.
-function sortPhotos(photos, order) {
+export function sortPhotos(photos, order) {
     if (order === 'az' || order === 'za') {
         photos.sort((a, b) => a.name.localeCompare(b.name, 'en'));
     } else {

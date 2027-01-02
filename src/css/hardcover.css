@@ -1,5 +1,5 @@
 /* 1. Cloth, board and paper edges. The book keeps its open dimensions throughout. */
-#book {
+#book, .volume {
     --rim: clamp(5px, .7vw, 10px);
     --gold: #e9c180;
     --cloth: repeating-linear-gradient(90deg, #ffffff0a 0 1px, transparent 1px 3px),
@@ -9,7 +9,7 @@
     --board-shadow: 0 3px #2c103f, 0 5px #200f31, 0 9px 10px #21113842,
                     0 25px 42px -10px #29194166;
 }
-#book::before, #front, #inside {
+#book::before, .jacket, #inside {
     position: absolute;
     inset: calc(-1 * var(--rim));
     border-radius: 4px;
@@ -86,7 +86,7 @@ main:not([data-state="open"]) .controls > :not(#openBook),
 }
 
 /* 3. Cover typography scales with the width of one board. */
-#front {
+.jacket {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
@@ -111,22 +111,22 @@ main:not([data-state="open"]) .controls > :not(#openBook),
     width: 9cqw;
     opacity: .84;
 }
-#front small {
+.jacket small {
     font-size: clamp(8px, 2.45cqw, 16px);
     letter-spacing: .17em;
 }
-#front > small {
+.jacket > small {
     color: var(--gold);
     margin-top: 4%;
 }
-#coverName {
+.cover-name {
     width: 100%;
     font: 15cqw/1.05 var(--font-heading);
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
-.long #coverName { font-size: 10cqw; }
-#jacketPhoto {
+.long .cover-name { font-size: 10cqw; }
+.jacket-photo {
     width: auto;
     height: 51%;
     min-height: 0;
@@ -135,7 +135,7 @@ main:not([data-state="open"]) .controls > :not(#openBook),
     outline-offset: 4px;
     margin: 3% 0;
 }
-.long #jacketPhoto { height: 43%; }
+.long .jacket-photo { height: 43%; }
 
 /* 4. Opening and closing controls */
 #shut:not([hidden]), .controls #openBook {
@@ -176,7 +176,7 @@ main:not([data-state="open"]) .controls > :not(#openBook),
     }
 }
 @media (max-height: 540px) and (min-aspect-ratio: 5/4) {
-    #front small { font-size: 2.6cqw; }
+    .jacket small { font-size: 2.6cqw; }
 
 }
 
